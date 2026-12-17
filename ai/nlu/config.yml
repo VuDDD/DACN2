@@ -1,0 +1,32 @@
+version: "3.1"
+language: vi
+
+pipeline:
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer
+  - name: CountVectorsFeaturizer
+    analyzer: word
+    min_ngram: 1
+    max_ngram: 2
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 3
+    max_ngram: 5
+  - name: DIETLightweightClassifier
+    epochs: 100
+    calibration: isotonic
+  - name: RegexEntityExtractor
+    case_sensitive: false
+    use_lookup_tables: true
+    use_regexes: true
+  - name: EntitySynonymMapper
+  - name: FallbackClassifier
+    threshold: 0.32
+    ambiguity_threshold: 0.08
+
+policies:
+  - name: RulePolicy
+    core_fallback_threshold: 0.32
+    core_fallback_action_name: "utter_fallback"
+  - name: MemoizationPolicy
+    max_history: 5

@@ -56,6 +56,7 @@ redis_data/
 # Model Checkpoints (track directory with .gitkeep)
 ai/checkpoints/*.pth
 ai/checkpoints/*.pt
+ai/checkpoints/*.pkl
 !ai/checkpoints/.gitkeep
 
 # Reports & Generated files

@@ -1,0 +1,98 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - bot_challenge
+  - ask_dr_overview
+  - ask_lesion_info
+  - ask_icdr_staging
+  - ask_quantification_formula
+  - ask_ai_models
+  - ask_prevention_care
+  - guide_manage_patients
+  - guide_run_analysis
+  - guide_canvas_viewer
+  - guide_export_report
+
+entities:
+  - lesion_type
+  - dr_stage
+  - model_name
+  - dataset_name
+  - system_feature
+
+slots:
+  lesion_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: lesion_type
+  dr_stage:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: dr_stage
+  model_name:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: model_name
+  dataset_name:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: dataset_name
+  system_feature:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: system_feature
+
+responses:
+  utter_greet:
+    - text: "Xin chào Bác sĩ / Bạn! Tôi là **Trợ lý Y khoa NLU** của nền tảng **Retina AI (VKU)**.\n\nTôi có thể hỗ trợ:\n• **Kiến thức bệnh lý:** Bệnh võng mạc đái tháo đường (DR), ý nghĩa các tổn thương (`MA`, `HE`, `EX`, `SE`, `OD`, `VESSEL`), thang phân độ quốc tế **ICDR** và hướng xử trí.\n• **Cơ chế AI & Định lượng:** So sánh `U-Net` vs `Attention U-Net`, công thức quy đổi diện tích `mm²`, `% FOV`, `CLAHE`.\n• **Hướng dẫn sử dụng hệ thống:** Quản lý bệnh nhân, chạy phân tích ảnh đáy mắt, thao tác `Canvas Viewer` và xuất phiếu `PDF / Excel`."
+
+  utter_goodbye:
+    - text: "Cảm ơn bạn đã sử dụng Trợ lý Y khoa NLU của Retina AI! Chúc bạn làm việc hiệu quả. Khi cần tra cứu kiến thức nhãn khoa hoặc hướng dẫn thao tác, hãy nhắn cho tôi bất cứ lúc nào nhé!"
+
+  utter_iamabot:
+    - text: "Tôi là **Trợ lý AI xử lý ngôn ngữ tự nhiên (Rasa-style NLU)** tích hợp trực tiếp trong nền tảng **Retina Medical AI Platform**.\n\n• **Cơ chế hoạt động:** Phân tích câu hỏi tiếng Việt qua pipeline NLU chuẩn Rasa (`nlu.yml` → Word & Char-WB N-gram Featurizer → Phân loại ý định **Intent** + Bóc tách thực thể y khoa **Entities** & **Slot Filling** → Đối sánh `rules.yml` & `domain.yml`).\n• **Lưu ý y đức:** Thông tin tôi cung cấp phục vụ tham khảo chuyên môn và hướng dẫn phần mềm CDSS, không thay thế quyết định chẩn đoán của bác sĩ chuyên khoa mắt."
+
+  utter_dr_overview:
+    - text: "**Bệnh võng mạc đái tháo đường (Diabetic Retinopathy - DR)** là biến chứng vi mạch mạn tính ở đáy mắt do tình trạng tăng đường huyết kéo dài làm tổn thương thành mao mạch võng mạc.\n\n• **Cơ chế bệnh sinh:** Đường huyết cao gây mất tế bào quanh mạch (pericytes), làm phình thành mạch (`MA`), rò rỉ huyết tương/lipid (`EX`), vỡ mao mạch gây xuất huyết (`HE`) và tắc vi mạch gây thiếu máu cục bộ sợi thần kinh (`SE`).\n• **Triệu chứng:** Giai đoạn sớm thường **không có triệu chứng rõ ràng**; khi tiến triển nặng có thể gây nhìn mờ, ruồi bay, méo hình, phù hoàng điểm và dẫn đến mù lòa nếu không sàng lọc kịp thời.\n• **Vai trò của Retina AI:** Tự động phân vùng cấp độ pixel các tổn thương trên ảnh chụp màu đáy mắt (CFP) và lượng hóa diện tích (`px`, `mm²`, `% FOV`) giúp sàng lọc sớm."
+
+  utter_lesion_general:
+    - text: "Trên ảnh chụp đáy mắt màu (CFP), hệ thống **Retina AI** phân vùng và mã hóa màu chuẩn y tế cho **6 lớp tổn thương & cấu trúc giải phẫu**:\n\n1. 🔴 **MA (Vi phình mạch - Đỏ):** Đốm đỏ nhỏ li ti (10–100 µm), dấu hiệu tổn thương sớm nhất của DR.\n2. 🟠 **HE (Xuất huyết võng mạc - Cam):** Vệt máu hình ngọn lửa hoặc đốm tròn do vỡ mao mạch.\n3. 🟡 **EX (Xuất tiết cứng - Vàng):** Mảng lắng đọng lipid/lipoprotein màu vàng sáng, ranh giới sắc nét.\n4. 🟢 **SE (Xuất tiết mềm / Đốm bông gòn - Xanh lá):** Đám mờ trắng xám do nhồi máu cục bộ lớp sợi thần kinh.\n5. 🔵 **OD (Đĩa thị giác / Gai thị - Xanh dương):** Mốc giải phẫu tự nhiên nơi hội tụ dây thần kinh thị giác.\n6. 🟣 **VESSEL (Mạch máu võng mạc - Tím):** Cây mao mạch nuôi dưỡng đáy mắt (nhánh DRIVE).\n\nBạn có thể hỏi chi tiết từng loại (ví dụ: *\"Vi phình mạch MA là gì?\"* hoặc *\"Xuất tiết mềm SE nguy hiểm thế nào?\"*)."
+
+  utter_icdr_staging:
+    - text: "Hệ thống phân tầng mức độ nghiêm trọng theo chuẩn quốc tế **ICDR (International Clinical Diabetic Retinopathy Scale)** gồm 4 mức không tăng sinh trên module định lượng:\n\n• **Mức 0 – No DR (Không có bệnh lý):** Không phát hiện tổn thương vi mạch → *Khuyến nghị:* Khám sàng lọc đáy mắt định kỳ mỗi **12 tháng**.\n• **Mức 1 – Mild NPDR (Nhẹ):** Chỉ xuất hiện **vi phình mạch (MA)** đơn độc → *Khuyến nghị:* Kiểm soát đường huyết/HbA1c, tái khám sau **6–12 tháng**.\n• **Mức 2 – Moderate NPDR (Trung bình):** Có MA kèm xuất huyết (`HE`), xuất tiết cứng (`EX`) hoặc xuất tiết mềm (`SE`) mức độ vừa → *Khuyến nghị:* Theo dõi sát chuyên khoa mắt mỗi **3–6 tháng**.\n• **Mức 3 – Severe NPDR (Nặng - Tiền tăng sinh):** Xuất huyết diện rộng (`HE ≥ 15 ổ` hoặc diện tích `≥ 0.5% FOV`) hoặc nhiều đốm bông (`SE ≥ 5 ổ`) → *Khuyến nghị:* **Cảnh báo khẩn**, khám chuyên khoa võng mạc trong **2–4 tuần** (xem xét chụp mạch huỳnh quang FFA, quang đông laser hoặc tiêm nội nhãn Anti-VEGF)."
+
+  utter_quantification_formula:
+    - text: "**Quy trình Tiền xử lý & Định lượng Y khoa trong Retina AI:**\n\n1. **Tiền xử lý Green-channel CLAHE:** Tách kênh màu Xanh lục (nơi Hemoglobin hấp thụ ánh sáng mạnh nhất) và cân bằng tương phản cục bộ `CLAHE (clipLimit=2.0, lưới 8×8)` trước khi chuẩn hóa về `512×512`.\n2. **Trích xuất trường nhìn võng mạc (Retinal FOV Mask):** Loại bỏ viền đen ngoài nhãn cầu bằng ngưỡng kênh Green `> 15` kết hợp phép đóng hình thái học `Closing (9×9)` để đếm tổng pixel võng mạc hợp lệ `N_FOV`.\n3. **Đếm số ổ tổn thương (Foci Count):** Dùng thuật toán **Connected Components 8 hướng (8-connectivity)** và lọc bỏ nhiễu quang học siêu nhỏ `< 3 pixels`.\n4. **Công thức quy đổi diện tích vật lý (`mm²` & `% FOV`):**\n   • `Tỷ lệ % FOV = (Số pixel tổn thương / N_FOV) × 100%`\n   • `Diện tích (mm²) = (Số pixel tổn thương / N_FOV) × 1090.0 mm²` *(theo diện tích chuẩn giải phẫu vùng đáy mắt góc chụp 45°–50°)*."
+
+  utter_ai_models:
+    - text: "**Kiến trúc Học sâu & Bộ dữ liệu trong hệ thống:**\n\n• **Baseline U-Net:** Kiến trúc Encoder–Decoder đối xứng với Skip Connections (~31.0M tham số, ~35 ms/ảnh GPU), đạt `Mean Dice = 0.7654`, `Mean IoU = 0.6200` trên IDRiD và `Dice = 0.8125` trên DRIVE.\n• **Attention U-Net (Khuyên dùng):** Tích hợp các cổng chú ý **Attention Gates (AG)** tại các tầng Skip Connection để nhân hệ số chú ý `α ∈ [0, 1]`, giúp ức chế nhiễu nền võng mạc lành và tập trung hội tụ vào các đốm tổn thương vi mô như `MA`, `EX` (~34.8M tham số, ~42 ms/ảnh GPU), đạt **`Mean Dice = 0.8652 (+9.98%)`** và **`Mean IoU = 0.7624 (+14.24%)`**.\n• **Hàm mất mát:** Kết hợp `BCEDiceLoss` / `ComboFocalDiceLoss` giải quyết mất cân bằng dữ liệu cực đoan (<1% diện tích tổn thương so với 99% nền), kèm tinh chỉnh ngưỡng quyết định riêng cho từng lớp (`Per-Class Threshold Tuning`)."
+
+  utter_prevention_care:
+    - text: "**Khuyến nghị kiểm soát & dự phòng tiến triển Bệnh võng mạc đái tháo đường:**\n\n1. **Kiểm soát đường huyết chặt chẽ:** Duy trì chỉ số **HbA1c < 7.0%** (hoặc theo mục tiêu cá thể hóa của bác sĩ nội tiết).\n2. **Kiểm soát huyết áp & mỡ máu:** Giữ huyết áp ổn định (< 130/80 mmHg) và kiểm soát lipid máu giúp giảm rõ rệt tình trạng rò rỉ xuất tiết cứng (`EX`) và xuất huyết (`HE`).\n3. **Sàng lọc đáy mắt định kỳ:** Người bệnh đái tháo đường type 2 cần chụp đáy mắt ngay khi phát hiện bệnh và tái khám định kỳ theo phân tầng ICDR, ngay cả khi thị lực chưa giảm.\n4. **Dấu hiệu cần đi khám ngay:** Nhìn mờ đột ngột, thấy đám đen/ruồi bay tăng nhanh, chớp sáng hoặc nhìn hình biến dạng."
+
+  utter_guide_patients:
+    - text: "**Hướng dẫn Quản lý Hồ sơ Bệnh nhân (Menu: Bệnh nhân / Patients):**\n\n1. Chọn mục **Bệnh nhân (Patients)** ở thanh menu bên trái.\n2. Nhấn nút **\"+ Thêm bệnh nhân mới\"** ở góc trên bên phải.\n3. Điền đầy đủ: *Họ và tên, Giới tính, Ngày sinh, Số điện thoại, Tiền sử bệnh lý* (ví dụ: Đái tháo đường type 2, chỉ số HbA1c, tăng huyết áp) rồi bấm **Lưu hồ sơ** — hệ thống sẽ tự động cấp mã định danh duy nhất `PAT-YYYY-XXXX`.\n4. Bạn có thể gõ vào **ô tìm kiếm** để lọc tức thì theo tên, SĐT hoặc mã `PAT-...`, bấm biểu tượng cây bút để sửa hoặc biểu tượng nhịp tim để chuyển thẳng sang **Phòng phân tích (Studio)**."
+
+  utter_guide_analysis:
+    - text: "**Hướng dẫn Chạy Phân tích & Định lượng AI (Menu: Phòng phân tích / Studio):**\n\n1. Mở mục **Phòng phân tích (Studio)** trên thanh menu trái.\n2. **Bước 1 – Chọn bệnh nhân:** Chọn hồ sơ bệnh nhân từ danh sách thả xuống.\n3. **Bước 2 – Cấu hình nhiệm vụ & mô hình:**\n   • Chọn nhiệm vụ: `IDRiD Lesions` (phân vùng 5 lớp MA, HE, EX, SE, OD) hoặc `DRIVE Vessels` (tách cây mạch máu).\n   • Chọn kiến trúc: **Attention U-Net** *(khuyên dùng để bắt nhạy tổn thương nhỏ)* hoặc **Baseline U-Net**.\n4. **Bước 3 – Cung cấp ảnh đáy mắt:** Tải tệp ảnh từ máy tính (`JPG, PNG, TIF` tối đa 30MB) hoặc chọn nhanh **ảnh mẫu chuẩn (Sample)** từ tập IDRiD / DRIVE.\n5. Nhấn **\"Bắt đầu phân tích AI\"** và chờ chưa tới 1 giây trên GPU để xem bản đồ phân vùng đa lớp cùng bảng kết quả định lượng lâm sàng."
+
+  utter_guide_canvas:
+    - text: "**Hướng dẫn thao tác Bộ xem ảnh đa lớp (HTML5 Canvas Medical Viewer):**\n\nSau khi AI phân tích xong tại **Phòng phân tích (Studio)**, bạn có thể dùng thanh công cụ phía trên khung ảnh:\n• **4 Chế độ hiển thị:**\n  - `Overlay Blend`: Chồng lớp mặt nạ màu bán trong suốt lên ảnh gốc.\n  - `Split Slider`: Kéo thanh trượt chia đôi màn hình để đối sánh trực tiếp *Trước (Ảnh gốc)* và *Sau (AI phát hiện)*.\n  - `Original`: Chỉ xem ảnh đáy mắt tự nhiên.\n  - `AI Mask`: Chỉ xem mặt nạ phân vùng trên nền tối.\n• **Thanh trượt Opacity (0%–100%):** Tăng/giảm độ đậm nhạt của lớp màu AI.\n• **Bật/Tắt từng lớp tổn thương:** Bấm vào các nút nhãn màu (`MA`, `HE`, `EX`, `SE`, `OD`, `VESSEL`) để lọc riêng loại tổn thương cần soi kỹ.\n• **Zoom & Pan:** Lăn con lăn chuột (hoặc bấm nút `+` / `-`) để phóng đại tới 1000%, giữ chuột trái kéo để di chuyển vùng quan sát, bấm nút **Reset** để về khung nhìn chuẩn."
+
+  utter_guide_report:
+    - text: "**Hướng dẫn Kết xuất Phiếu Chẩn đoán PDF & Bảng tính Excel:**\n\n1. Sau khi hoàn tất ca phân tích ở **Phòng phân tích (Studio)**, kéo xuống mục **\"Ghi chú lâm sàng của bác sĩ\"** và nhập nhận xét chuyên môn / chỉ định hẹn tái khám.\n2. Nhấn nút **\"Xuất báo cáo PDF\"** (màu xanh lá ở góc trên phải): Hệ thống dùng `ReportLab` tự động dàn trang phiếu xét nghiệm chuẩn A4 (gồm thông tin hành chính, cặp ảnh gốc – overlay AI, bảng định lượng `Foci, px, mm², % FOV`, khung phân độ ICDR và chữ ký bác sĩ) rồi tải tệp `.pdf` về máy.\n3. Nhấn nút **\"Xuất Excel (.xlsx)\"** nếu muốn tải bảng số liệu định lượng chi tiết phục vụ thống kê nghiên cứu.\n4. Bạn cũng có thể vào menu **Hồ sơ & Báo cáo (Reports)** để tra cứu lại toàn bộ lịch sử các ca đã chụp và xuất lại báo cáo bất cứ lúc nào."
+
+  utter_fallback:
+    - text: "Xin lỗi, tôi chưa thật sự chắc chắn về câu hỏi của bạn (độ tin cậy NLU thấp). Bạn có thể diễn đạt rõ hơn hoặc thử hỏi các chủ đề sau:\n• *\"Bệnh võng mạc tiểu đường là gì?\"* / *\"Giải thích tổn thương vi phình mạch MA\"*\n• *\"Phân độ ICDR gồm những mức nào?\"* / *\"So sánh U-Net và Attention U-Net\"*\n• *\"Hướng dẫn chạy phân tích ảnh đáy mắt\"* / *\"Cách dùng Split Slider trên Canvas\"* / *\"Cách xuất báo cáo PDF\"*"

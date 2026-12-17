@@ -24,6 +24,7 @@ from app.api.images import router as images_router
 from app.api.analysis import router as analysis_router
 from app.api.reports import router as reports_router
 from app.api.dashboard import router as dashboard_router
+from app.api.nlu import router as nlu_router
 
 # Setup Logging
 logging.basicConfig(
@@ -92,6 +93,7 @@ app.include_router(images_router, prefix=settings.API_V1_STR)
 app.include_router(analysis_router, prefix=settings.API_V1_STR)
 app.include_router(reports_router, prefix=settings.API_V1_STR)
 app.include_router(dashboard_router, prefix=settings.API_V1_STR)
+app.include_router(nlu_router, prefix=settings.API_V1_STR)
 
 @app.get("/")
 def root():

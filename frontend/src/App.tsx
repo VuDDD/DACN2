@@ -6,6 +6,7 @@ import { Dashboard } from './pages/Dashboard';
 import { Patients } from './pages/Patients';
 import { AnalysisStudio } from './pages/AnalysisStudio';
 import { Reports } from './pages/Reports';
+import { NluAssistant } from './pages/NluAssistant';
 import { Login } from './pages/Login';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -44,6 +45,7 @@ export const App: React.FC = () => {
             <Route path="patients" element={<Patients />} />
             <Route path="studio" element={<AnalysisStudio />} />
             <Route path="reports" element={<Reports />} />
+            <Route path="nlu" element={<NluAssistant />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

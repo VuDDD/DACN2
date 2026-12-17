@@ -6,7 +6,8 @@ import {
   Eye,
   BarChart3,
   FileText,
-  HelpCircle
+  HelpCircle,
+  Bot
 } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {
@@ -15,6 +16,7 @@ export const Sidebar: React.FC = () => {
     { to: '/patients', label: 'Bệnh nhân (Patients)', icon: Users },
     { to: '/studio', label: 'Phòng phân tích (Studio)', icon: Eye },
     { to: '/reports', label: 'Hồ sơ & Báo cáo (Reports)', icon: FileText },
+    { to: '/nlu', label: 'Trợ lý Y khoa (Rasa NLU)', icon: Bot },
   ];
 
   return (

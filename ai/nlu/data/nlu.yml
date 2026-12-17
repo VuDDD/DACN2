@@ -1,0 +1,280 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - xin chào
+      - chào bạn
+      - hello
+      - hi trợ lý
+      - chào bác sĩ ai
+      - xin chao
+      - có ai ở đây không
+      - bắt đầu trò chuyện
+      - chào hệ thống retina ai
+      - alo trợ lý y khoa
+      - chào buổi sáng
+      - hey bot
+
+  - intent: goodbye
+    examples: |
+      - tạm biệt
+      - cảm ơn bạn nhiều
+      - cảm ơn trợ lý nhé
+      - bye bye
+      - hẹn gặp lại
+      - ok cảm ơn em
+      - thôi mình hiểu rồi cảm ơn
+      - cam on nhieu
+      - tam biet nha
+      - kết thúc cuộc trò chuyện
+
+  - intent: bot_challenge
+    examples: |
+      - bạn là ai
+      - bạn là chatbot gì vậy
+      - hệ thống nlu hoạt động như thế nào
+      - giới thiệu về trợ lý ai đi
+      - ban la ai the
+      - bạn dùng công nghệ rasa nlu phải không
+      - bạn có thể giúp gì cho bác sĩ
+      - chức năng của chatbot này là gì
+      - trợ lý y khoa nlu làm được những gì
+      - mô hình xử lý ngôn ngữ tự nhiên của bạn là gì
+
+  - intent: ask_dr_overview
+    examples: |
+      - bệnh võng mạc đái tháo đường là gì
+      - bệnh võng mạc tiểu đường nguy hiểm thế nào
+      - giải thích về diabetic retinopathy
+      - nguyên nhân gây bệnh võng mạc tiểu đường
+      - triệu chứng của bệnh võng mạc đái tháo đường
+      - tại sao tiểu đường lại gây mù mắt
+      - benh vong mac tieu duong la gi
+      - cơ chế bệnh sinh của bệnh lý võng mạc đái tháo đường
+      - biến chứng đáy mắt ở bệnh nhân đái tháo đường
+      - tổng quan về bệnh dr nhãn khoa
+      - dấu hiệu nhận biết sớm bệnh võng mạc tiểu đường
+      - đường huyết cao ảnh hưởng đến võng mạc như thế nào
+
+  - intent: ask_lesion_info
+    examples: |
+      - các loại tổn thương đáy mắt gồm những gì
+      - giải thích 6 lớp nhãn màu trên ảnh võng mạc
+      - [vi phình mạch](lesion_type) là gì
+      - tổn thương [MA](lesion_type) trên đáy mắt có ý nghĩa gì
+      - [microaneurysms](lesion_type) là dấu hiệu gì
+      - chấm đỏ [vi phinh mach](lesion_type) nhỏ li ti là bệnh gì
+      - [xuất huyết võng mạc](lesion_type) nguy hiểm không
+      - giải thích về [HE](lesion_type) và [xuất huyết](lesion_type) đáy mắt
+      - [haemorrhages](lesion_type) hình ngọn lửa là gì
+      - [xuất tiết cứng](lesion_type) màu vàng là chất gì lắng đọng
+      - ý nghĩa bệnh học của [EX](lesion_type) [hard exudates](lesion_type)
+      - [xuất tiết mềm](lesion_type) khác gì [xuất tiết cứng](lesion_type)
+      - [đốm bông gòn](lesion_type) [SE](lesion_type) cảnh báo điều gì
+      - tại sao có [soft exudates](lesion_type) thiếu máu sợi thần kinh
+      - [đĩa thị giác](lesion_type) [OD](lesion_type) trên ảnh đáy mắt là gì
+      - vai trò của [gai thị](lesion_type) [optic disc](lesion_type)
+      - phân đoạn [mạch máu võng mạc](lesion_type) [VESSEL](lesion_type) dùng để làm gì
+      - hệ thống nhận diện những tổn thương nào trên võng mạc
+      - màu đỏ màu cam màu vàng trên ảnh kết quả là tổn thương gì
+
+  - intent: ask_icdr_staging
+    examples: |
+      - thang phân độ [ICDR](dr_stage) gồm mấy mức
+      - các giai đoạn của bệnh võng mạc tiểu đường npdr
+      - phân loại mức độ nghiêm trọng bệnh võng mạc đái tháo đường
+      - khi nào được xếp vào mức [Severe NPDR](dr_stage)
+      - [Mild NPDR](dr_stage) nhẹ thì bao lâu tái khám
+      - mức độ [Moderate NPDR](dr_stage) trung bình cần xử trí thế nào
+      - kết quả [No DR](dr_stage) bình thường thì khi nào khám lại
+      - tiêu chuẩn phân tầng [NPDR nặng](dr_stage) trong hệ thống là gì
+      - bao nhiêu ổ xuất huyết thì bị đánh giá là [mức 3](dr_stage) nặng
+      - phan do icdr trong chan doan vong mac
+      - hướng điều trị laser và tiêm anti-vegf cho giai đoạn nặng
+      - sự khác nhau giữa mild npdr và moderate npdr
+
+  - intent: ask_quantification_formula
+    examples: |
+      - hệ thống tính diện tích mm2 như thế nào
+      - công thức quy đổi từ pixel sang mm vuông là gì
+      - tại sao chuẩn diện tích võng mạc lại là 1090 mm2
+      - tỷ lệ phần trăm fov được tính ra sao
+      - giải thuật connected components đếm số ổ tổn thương thế nào
+      - tại sao phải lọc nhiễu nhỏ hơn 3 pixel
+      - tiền xử lý ảnh bằng clahe kênh green có tác dụng gì
+      - cách trích xuất trường thị giác retinal fov mask
+      - cong thuc dinh luong dien tich ton thuong y khoa
+      - làm sao đếm được số ổ foci độc lập trên mặt nạ nhị phân
+      - tại sao lại tách kênh màu xanh lục green channel khi xử lý ảnh đáy mắt
+
+  - intent: ask_ai_models
+    examples: |
+      - so sánh mô hình [U-Net](model_name) và [Attention U-Net](model_name)
+      - tại sao [Attention U-Net](model_name) lại tốt hơn [Baseline U-Net](model_name)
+      - cơ chế cổng chú ý attention gates hoạt động ra sao
+      - độ chính xác dice và iou của mô hình đạt bao nhiêu
+      - thông tin về bộ dữ liệu [IDRiD](dataset_name) và [DRIVE](dataset_name)
+      - tập dữ liệu [IDRiD](dataset_name) có bao nhiêu ảnh và mấy lớp
+      - bộ dữ liệu [DRIVE](dataset_name) dùng để huấn luyện tác vụ gì
+      - hàm mất mát bcediceloss và combofocaldiceloss giải quyết vấn đề gì
+      - tối ưu ngưỡng quyết định threshold tuning theo từng lớp là sao
+      - hiệu năng thực nghiệm của [Attention UNet](model_name) trên tập test
+      - so sanh unet va attention unet trong do an
+
+  - intent: ask_prevention_care
+    examples: |
+      - cách phòng ngừa bệnh võng mạc tiểu đường tiến triển
+      - bệnh nhân tiểu đường cần giữ chỉ số hba1c bao nhiêu
+      - chế độ chăm sóc mắt cho người đái tháo đường
+      - bao lâu người bị tiểu đường nên đi chụp đáy mắt một lần
+      - kiểm soát huyết áp và mỡ máu có giảm xuất tiết đáy mắt không
+      - khi nào bệnh nhân cần đi khám cấp cứu nhãn khoa ngay
+      - lời khuyên cho bệnh nhân mắc võng mạc đái tháo đường
+      - cach phong tranh bien chung mu loa do tieu duong
+
+  - intent: guide_manage_patients
+    examples: |
+      - làm sao để thêm hồ sơ bệnh nhân mới
+      - hướng dẫn quản lý danh sách [bệnh nhân](system_feature)
+      - cách tìm kiếm bệnh nhân theo mã pat hoặc số điện thoại
+      - tôi muốn sửa tiền sử bệnh lý của bệnh nhân thì vào đâu
+      - cách xóa hồ sơ bệnh nhân trong hệ thống
+      - mã bệnh nhân pat-2026 được tạo tự động thế nào
+      - huong dan them moi va tra cuu ho so benh nhan
+      - quản lý bệnh án điện tử ở mục nào trên menu
+
+  - intent: guide_run_analysis
+    examples: |
+      - hướng dẫn cách tải ảnh đáy mắt lên để phân tích ai
+      - làm thế nào để chạy chẩn đoán ở [Analysis Studio](system_feature)
+      - các bước phân vùng tổn thương trong [phòng phân tích](system_feature)
+      - cách chọn ảnh mẫu có sẵn từ idrid hoặc drive để chạy thử
+      - hệ thống hỗ trợ định dạng file ảnh nào và dung lượng tối đa bao nhiêu
+      - làm sao chọn mô hình attention u-net khi phân tích ảnh
+      - huong dan chay phan tich anh vong mac tren web
+      - tôi muốn test nhanh một ca khám đáy mắt thì làm thế nào
+
+  - intent: guide_canvas_viewer
+    examples: |
+      - cách sử dụng bộ xem ảnh [Canvas Viewer](system_feature)
+      - thanh trượt [Split Slider](system_feature) so sánh trước sau dùng thế nào
+      - làm sao để phóng to thu nhỏ zoom và kéo ảnh trên canvas
+      - cách bật tắt từng lớp màu tổn thương ma he ex se trên ảnh
+      - thanh chỉnh độ mờ [Opacity](system_feature) nằm ở đâu
+      - 4 chế độ xem overlay blend original ai mask khác nhau thế nào
+      - huong dan thao tac tren khung xem anh da lop canvas
+      - làm sao chỉ hiện riêng lớp vi phình mạch màu đỏ trên ảnh
+
+  - intent: guide_export_report
+    examples: |
+      - làm sao để xuất phiếu kết quả chẩn đoán [PDF](system_feature)
+      - hướng dẫn tải file thống kê [Excel](system_feature) xlsx
+      - nhập ghi chú lâm sàng của bác sĩ vào báo cáo ở chỗ nào
+      - xem lại lịch sử các báo cáo đã xuất ở mục nào
+      - phiếu báo cáo [PDF](system_feature) gồm những thông tin gì
+      - huong dan xuat bao cao chan doan pdf va excel
+      - tại sao tôi bấm xuất báo cáo không được
+
+  - synonym: MA
+    examples: |
+      - vi phình mạch
+      - vi phình mao mạch
+      - vi phinh mach
+      - microaneurysm
+      - microaneurysms
+      - đốm vi phình
+
+  - synonym: HE
+    examples: |
+      - xuất huyết
+      - xuất huyết võng mạc
+      - xuat huyet
+      - haemorrhage
+      - haemorrhages
+      - hemorrhage
+      - vệt máu
+
+  - synonym: EX
+    examples: |
+      - xuất tiết cứng
+      - xuat tiet cung
+      - hard exudate
+      - hard exudates
+      - mảng lipid
+
+  - synonym: SE
+    examples: |
+      - xuất tiết mềm
+      - xuat tiet mem
+      - đốm bông gòn
+      - đốm bông
+      - cotton wool
+      - cotton-wool spots
+      - soft exudate
+      - soft exudates
+
+  - synonym: OD
+    examples: |
+      - đĩa thị giác
+      - đĩa thị
+      - gai thị
+      - dia thi giac
+      - optic disc
+
+  - synonym: VESSEL
+    examples: |
+      - mạch máu
+      - mạch máu võng mạc
+      - cây mạch máu
+      - hệ mao mạch
+      - blood vessels
+      - retinal vessels
+
+  - synonym: Attention U-Net
+    examples: |
+      - attention unet
+      - attention_unet
+      - mạng attention u-net
+      - cổng chú ý attention
+
+  - synonym: Baseline U-Net
+    examples: |
+      - u-net
+      - unet
+      - unet_baseline
+      - baseline unet
+      - mạng u-net cơ sở
+
+  - synonym: Severe NPDR
+    examples: |
+      - npdr nặng
+      - mức 3
+      - giai đoạn nặng
+      - tiền tăng sinh
+      - severe
+
+  - synonym: Moderate NPDR
+    examples: |
+      - npdr trung bình
+      - mức 2
+      - giai đoạn trung bình
+      - moderate
+
+  - synonym: Mild NPDR
+    examples: |
+      - npdr nhẹ
+      - mức 1
+      - giai đoạn nhẹ
+      - mild
+
+  - synonym: No DR
+    examples: |
+      - mức 0
+      - không mắc bệnh
+      - võng mạc bình thường
+      - no dr
+
+  - regex: lesion_type
+    examples: |
+      - \b(MA|HE|EX|SE|OD|VESSEL)\b

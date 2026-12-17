@@ -1,0 +1,67 @@
+version: "3.1"
+
+rules:
+  - rule: Chào hỏi người dùng
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Tạm biệt hoặc cảm ơn
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Giới thiệu thông tin Trợ lý Rasa NLU
+    steps:
+      - intent: bot_challenge
+      - action: utter_iamabot
+
+  - rule: Giải thích tổng quan bệnh võng mạc đái tháo đường
+    steps:
+      - intent: ask_dr_overview
+      - action: utter_dr_overview
+
+  - rule: Giải thích chi tiết từng loại tổn thương theo Entity lesion_type
+    steps:
+      - intent: ask_lesion_info
+      - action: action_explain_lesion
+
+  - rule: Giải thích thang phân độ lâm sàng ICDR theo Entity dr_stage
+    steps:
+      - intent: ask_icdr_staging
+      - action: action_explain_icdr_stage
+
+  - rule: Giải thích công thức quy đổi định lượng mm2, %FOV và CLAHE
+    steps:
+      - intent: ask_quantification_formula
+      - action: utter_quantification_formula
+
+  - rule: Giải thích kiến trúc mô hình U-Net, Attention U-Net và tập dữ liệu
+    steps:
+      - intent: ask_ai_models
+      - action: action_explain_ai_model
+
+  - rule: Tư vấn kiểm soát đường huyết và phòng ngừa biến chứng DR
+    steps:
+      - intent: ask_prevention_care
+      - action: utter_prevention_care
+
+  - rule: Hướng dẫn quản lý hồ sơ bệnh nhân
+    steps:
+      - intent: guide_manage_patients
+      - action: utter_guide_patients
+
+  - rule: Hướng dẫn tải ảnh và chạy phân tích AI trên Studio
+    steps:
+      - intent: guide_run_analysis
+      - action: utter_guide_analysis
+
+  - rule: Hướng dẫn tương tác ảnh trên HTML5 Canvas Medical Viewer
+    steps:
+      - intent: guide_canvas_viewer
+      - action: utter_guide_canvas
+
+  - rule: Hướng dẫn xuất phiếu chẩn đoán PDF và Excel
+    steps:
+      - intent: guide_export_report
+      - action: utter_guide_report
