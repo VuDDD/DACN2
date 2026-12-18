@@ -30,6 +30,13 @@ class StorageService:
     def _init_minio(self):
         """Attempts to connect to MinIO if minio library is present and endpoint is reachable."""
         try:
+            import socket
+            host_port = settings.MINIO_ENDPOINT.split(":")
+            m_host = host_port[0]
+            m_port = int(host_port[1]) if len(host_port) > 1 else (443 if settings.MINIO_SECURE else 9000)
+            with socket.create_connection((m_host, m_port), timeout=0.3):
+                pass
+
             from minio import Minio
             client = Minio(
                 settings.MINIO_ENDPOINT,
